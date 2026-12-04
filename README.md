@@ -5,7 +5,7 @@ Kauppalista-appi ruokakunnille. Mobiili-PWA (Android- ja iPhone-Chrome) + työp�
 | Vaatimus | Toteutus |
 |---|---|
 | Toimii tietokoneella ja mobiilissa | Responsiivinen staattinen PWA (`docs/`), asennettavissa aloitusnäytölle |
-| Emojit automaattisesti tai per tuote | `web/dict.js` arvaa emojin ja osaston suomenkielisestä nimestä. Napauta emojia ja valitse omasi. Valinta muistetaan ruokakunnalle |
+| Emojit automaattisesti tai per tuote | `docs/dict.js` arvaa emojin ja osaston suomenkielisestä nimestä. Napauta emojia ja valitse omasi. Valinta muistetaan ruokakunnalle |
 | Multi-tenant, ruokakunta = tenant | `households` + `members`, kaikissa tauluissa RLS (`is_member`). Liittyminen kutsulinkillä tai -koodilla |
 | Kuittaus | Ympyrä rivin vasemmalla, kuitatut siirtyvät "Ostettu"-osioon |
 | Aiemmin ostetut oikealle | Oikea paneeli (mobiilissa välilehti) = `item_memory`, jaoteltu osastoittain, napautus lisää listalle |
