@@ -4,7 +4,7 @@ Kauppalista-appi ruokakunnille. Mobiili-PWA (Android- ja iPhone-Chrome) + työp�
 
 | Vaatimus | Toteutus |
 |---|---|
-| Toimii tietokoneella ja mobiilissa | Responsiivinen staattinen PWA (`web/`), asennettavissa aloitusnäytölle |
+| Toimii tietokoneella ja mobiilissa | Responsiivinen staattinen PWA (`docs/`), asennettavissa aloitusnäytölle |
 | Emojit automaattisesti tai per tuote | `web/dict.js` arvaa emojin ja osaston suomenkielisestä nimestä. Napauta emojia ja valitse omasi. Valinta muistetaan ruokakunnalle |
 | Multi-tenant, ruokakunta = tenant | `households` + `members`, kaikissa tauluissa RLS (`is_member`). Liittyminen kutsulinkillä tai -koodilla |
 | Kuittaus | Ympyrä rivin vasemmalla, kuitatut siirtyvät "Ostettu"-osioon |
@@ -15,22 +15,22 @@ Kauppalista-appi ruokakunnille. Mobiili-PWA (Android- ja iPhone-Chrome) + työp�
 
 ## Kokeile heti (demotila)
 
-`web/config.js`:n `SUPABASE_URL` tyhjänä sovellus toimii yhdellä laitteella localStoragen varassa.
+`docs/config.js`:n `SUPABASE_URL` tyhjänä sovellus toimii yhdellä laitteella localStoragen varassa.
 
 ```powershell
-cd web; python -m http.server 8765   # http://localhost:8765
+cd docs; python -m http.server 8765   # http://localhost:8765
 ```
 
 ## Tila
 
-Supabase-projekti `ostoslista` (`vxqdcymhddvqdvtrtwxn`, eu-north-1) on luotu, skeema ajettu, `inbox`-funktio julkaistu ja `web/config.js` osoittaa siihen. Jäljellä ovat vaiheet 2, 4 ja 6 sekä `INBOX_SECRET` (Dashboard → Edge Functions → Secrets). Ilman sitä funktio vastaa aina 403.
+Supabase-projekti `ostoslista` (`vxqdcymhddvqdvtrtwxn`, eu-north-1) on luotu, skeema ajettu, `inbox`-funktio julkaistu ja `docs/config.js` osoittaa siihen. Jäljellä ovat vaiheet 2, 4 ja 6 sekä `INBOX_SECRET` (Dashboard → Edge Functions → Secrets). Ilman sitä funktio vastaa aina 403.
 
 ## Käyttöönotto (jaettu versio)
 
 1. Luo Supabase-projekti. Aja `supabase/migrations/0001_init.sql` (SQL editor tai `supabase db push`).
 2. **Auth → Email Templates → Magic Link**: lisää viestiin `{{ .Token }}`, esim. `Kirjautumiskoodisi: {{ .Token }}`. Sovellus kirjautuu 6-numeroisella koodilla, koska se toimii luotettavasti myös iPhonen aloitusnäyttö-PWA:ssa. Oletuslähettäjä on rajoitettu, joten aseta oma SMTP.
-3. Täytä `web/config.js`: `SUPABASE_URL`, `SUPABASE_ANON_KEY` (julkinen avain) ja `INBOX_DOMAIN`.
-4. Julkaise `web/` mihin tahansa HTTPS-staattiseen hostiin (Cloudflare Pages, Netlify, GitHub Pages…).
+3. Täytä `docs/config.js`: `SUPABASE_URL`, `SUPABASE_ANON_KEY` (julkinen avain) ja `INBOX_DOMAIN`.
+4. Julkaise `docs/` mihin tahansa HTTPS-staattiseen hostiin (Cloudflare Pages, Netlify, GitHub Pages…).
 5. Edge Function:
    ```
    supabase functions deploy inbox --no-verify-jwt
